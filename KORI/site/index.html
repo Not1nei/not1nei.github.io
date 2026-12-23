@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌRI — Sparkling tea that knows when it’s cold</title>
+<meta name="description" content="Concept project. A sparkling tea whose can stays blank until it is cold enough to drink.">
+<link rel="icon" href="img/icon.svg">
+
+
+<style>
+/* the Japanese font sets a full-width degree sign */
+@font-face{font-family:Deg;src:local("Segoe UI Semibold"),local("Helvetica Neue"),local("Roboto"),local("Arial");unicode-range:U+B0}
+:root{--pad:clamp(20px,4vw,64px);--warm:#e3e8ea;--grey:#283034;--bg:#ffe500;--ink:#00613f;--text:#004a30;--c:1;--p:104%}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:500 18px/1.55 Deg,"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--grey);background:#fff;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+h1,h2,h3,.deg{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,76px)}h3{font-size:clamp(28px,3vw,46px)}
+p{max-width:42ch;text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.hero{--now:color-mix(in srgb,var(--bg) calc(var(--c)*100%),var(--warm));--t:color-mix(in srgb,var(--text) calc(var(--c)*100%),var(--grey));
+ background:var(--now);color:var(--t);min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:0 var(--pad);overflow:hidden}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:26px 0;position:relative;z-index:1}
+header .w{height:44px;width:auto;fill:currentColor}
+.w .bar{transform-origin:center;transform-box:fill-box;transform:scaleX(var(--bar,1));transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:700}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.read{align-self:end;padding-bottom:clamp(28px,6vh,72px);position:relative;z-index:1}
+h1{font-size:clamp(30px,3.5vw,58px);max-width:15ch}
+.read>p{margin-top:16px}
+.deg{font-size:clamp(120px,19vw,min(320px,38svh));line-height:.95;letter-spacing:-.01em;margin:clamp(8px,2vh,28px) 0 clamp(10px,2vh,24px) -.04em;white-space:nowrap}
+.gauge{max-width:620px}
+.gauge label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;display:block}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:28px;background:linear-gradient(90deg,currentColor calc(var(--c)*100%),color-mix(in srgb,currentColor 18%,transparent) 0)}
+input[type=range]::-moz-range-track{height:28px;background:linear-gradient(90deg,currentColor calc(var(--c)*100%),color-mix(in srgb,currentColor 18%,transparent) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-8px;border-radius:50%;background:currentColor;border:0;box-shadow:0 0 0 6px var(--now)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:currentColor;border:0;box-shadow:0 0 0 6px var(--now)}
+.pick{border:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+.pick label{position:relative;cursor:pointer;font-weight:700;padding:10px 0;display:flex;align-items:center;gap:10px}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick i{width:24px;height:24px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 5px var(--g)}
+.pick span{padding-bottom:2px;border-bottom:3px solid transparent}
+.pick input:checked~span{border-color:currentColor}.pick input:focus-visible~span{outline:3px solid;outline-offset:4px}
+.can{position:relative;min-height:0}
+.can div{position:absolute;right:0;left:0;bottom:calc(clamp(28px,6vh,72px)*-1);top:-24px}
+.can img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.can .cold{-webkit-mask:linear-gradient(0deg,#000 calc(var(--p) - 9%),transparent var(--p));mask:linear-gradient(0deg,#000 calc(var(--p) - 9%),transparent var(--p))}
+.can .hot{-webkit-mask:linear-gradient(0deg,transparent calc(var(--p) - 11%),#000 calc(var(--p) - 9%));mask:linear-gradient(0deg,transparent calc(var(--p) - 11%),#000 calc(var(--p) - 9%))}
+
+.bars{padding:clamp(72px,11vw,170px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px) var(--pad)}
+.bars h2{grid-column:1/-1;max-width:14ch}
+.bars .w{width:100%;height:auto;margin-bottom:28px}
+.bars .no{fill:#b3bdc2}.bars .no .bar{display:none}.bars .yes{fill:#00613f}
+.bars b{display:block;font-size:22px;font-weight:700}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr)}
+.three article{background:var(--f);color:var(--g);padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) 0;display:flex;flex-direction:column}
+.three .ja{font:400 22px "Dela Gothic One";margin-bottom:8px}
+.three p:last-of-type{margin:14px 0 24px}
+.three img{width:calc(100% + 2*clamp(20px,3vw,48px));max-width:none;margin:auto calc(clamp(20px,3vw,48px)*-1) 0;height:min(74vh,52vw);object-fit:contain;object-position:50% 100%}
+
+.machine{display:grid;grid-template-columns:1.2fr 1fr;background:#9fe3c8;color:#361a73}
+.machine img{width:100%;height:100%;max-height:120vh;object-fit:cover;object-position:62% 50%}
+.machine div{padding:clamp(56px,8vw,130px) var(--pad);align-self:center;display:grid;gap:24px}
+
+.box{padding:clamp(72px,11vw,170px) var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,110px)}
+.box .add{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.box button{cursor:pointer;border:0}
+.box .add button{background:var(--f);color:var(--g);font-weight:700;padding:15px 24px;transition:transform .15s}
+.box .add button:hover{transform:translateY(-3px)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0}
+.slots li,.slots button{aspect-ratio:1;width:100%;display:grid;place-items:center;background:#eceff1}
+.slots .m{width:58%}
+.slots button{background:var(--f);color:var(--f);--ink:var(--g);animation:in .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes in{from{transform:scale(.8)}}
+.buy{margin-top:10px;width:100%;padding:22px;background:#101413;color:#fff;font-weight:700}
+.buy:disabled{background:#dde2e5;color:#59646a;cursor:default}
+output{display:block;min-height:3.2em;margin-top:16px;font-weight:700}
+
+footer{background:#00613f;color:#ffe500;padding:clamp(56px,8vw,120px) var(--pad) 36px}
+footer .w{width:100%;height:auto;fill:currentColor}
+footer div{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;margin-top:40px}
+
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .hero{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+ .can{grid-row:2;height:min(39svh,110vw)}.can div{top:-20px;bottom:0}
+ .read{padding:20px 0 36px}.deg{font-size:clamp(88px,min(27vw,15svh),220px)}.gauge{max-width:none}
+}
+@media(max-width:800px){
+ header{padding:20px 0}header .w{height:34px}nav{font-size:16px}
+ .bars,.three,.machine,.box{grid-template-columns:1fr}
+ .three article{display:grid;grid-template-columns:1fr 46%;column-gap:16px;align-content:start;padding-bottom:0}.three article>*{grid-column:1}
+ .three img{grid-column:2;grid-row:1/5;width:100%;height:78vw;margin:0;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+ .machine img{height:110vw}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.can{height:30svh}.deg{margin:0 0 4px}.read{padding-top:8px}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){.deg{font-size:26svh}h1{font-size:24px}.read>p{margin-top:6px}.pick{margin-top:4px}header{padding:12px 0}.can div{top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+<meta name="description" content="As the can cools, the label appears. The last stroke turns KORI into KŌRI. A concept by Ivan Makhovik."><style>:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style>@font-face{font-family:"Dela Gothic One";src:url("fonts/dela-gothic-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;}@font-face{font-family:"Dela Gothic One";src:url("fonts/dela-gothic-one-latin-ext-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/zen-kaku-gothic-new-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap;}@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/zen-kaku-gothic-new-latin-ext-500-normal.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/zen-kaku-gothic-new-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;}@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/zen-kaku-gothic-new-latin-ext-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}</style></head>
+<body>
+<section class="hero">
+ <header><a href="#" aria-label="KŌRI, home"><svg class="w" viewBox="40 -957 3309 969" role="img" aria-label="KŌRI"><path d="M562 0Q515 -85 406 -260L289 -144V0H40Q48 -194 48 -363Q48 -532 40 -726H289V-433Q473 -615 551 -726H875L560 -414Q630 -316 718 -201Q805 -86 876 0ZM942 -369Q942 -547 1050 -647Q1157 -747 1387 -747Q1618 -747 1726 -647Q1833 -547 1833 -369Q1833 -188 1726 -89Q1619 10 1387 10Q1158 10 1050 -90Q942 -189 942 -369ZM1596 -369Q1596 -457 1547 -500Q1498 -543 1387 -543Q1277 -543 1228 -500Q1179 -457 1179 -369Q1179 -280 1228 -237Q1277 -194 1387 -194Q1498 -194 1547 -236Q1596 -279 1596 -369ZM2514 -250Q2526 -234 2531 -225L2693 0H2421Q2377 -82 2282 -232H2135V0H1899Q1907 -194 1907 -363Q1907 -532 1899 -726H2135V-725H2340Q2542 -725 2622 -660Q2702 -595 2702 -484Q2702 -397 2660 -337Q2617 -277 2514 -250ZM2135 -533V-419H2270Q2355 -419 2398 -424Q2442 -430 2459 -442Q2476 -454 2476 -477Q2476 -499 2460 -511Q2444 -523 2400 -528Q2356 -533 2270 -533ZM3349 -527Q3230 -533 3173 -534V-192Q3231 -193 3349 -199V0H2768V-199Q2883 -193 2943 -192V-534Q2883 -533 2768 -527V-726H3349Z"/><rect class="bar" x="942" y="-957" width="891" height="150"/></svg></a><nav><a href="#flavours">Flavours</a><a href="#box">Build a box</a></nav></header>
+ <div class="read">
+  <h1>The can tells you when it’s cold.</h1>
+  <p id="say">Too warm. The can stays blank.</p>
+  <div class="deg" aria-hidden="true"><span id="deg">24</span>°</div>
+  <div class="gauge">
+   <label for="cool"><span>Cool it down</span><span>4°</span></label>
+   <input type="range" id="cool" min="0" max="20" step="any" value="0">
+   <fieldset class="pick" aria-label="Flavour"><label style="--f:#ffe500;--g:#00613f"><input type="radio" name="f" value="yuzu" checked><i></i><span>Yuzu</span></label><label style="--f:#ff9cc2;--g:#b80f33"><input type="radio" name="f" value="ume"><i></i><span>Ume</span></label><label style="--f:#9fe3c8;--g:#46248f"><input type="radio" name="f" value="shiso"><i></i><span>Shiso</span></label></fieldset>
+  </div>
+ </div>
+ <div class="can"><div><img class="hot" src="img/warm.webp" alt="" ><img class="cold" id="cold" src="img/yuzu.webp" alt="KŌRI can with its label appearing as it cools"></div></div>
+</section>
+
+<main>
+<section class="bars">
+ <h2>Look for the bar over the O.</h2>
+ <div><svg class="w no" viewBox="40 -957 3309 969" role="img" aria-label="KORI without the bar"><path d="M562 0Q515 -85 406 -260L289 -144V0H40Q48 -194 48 -363Q48 -532 40 -726H289V-433Q473 -615 551 -726H875L560 -414Q630 -316 718 -201Q805 -86 876 0ZM942 -369Q942 -547 1050 -647Q1157 -747 1387 -747Q1618 -747 1726 -647Q1833 -547 1833 -369Q1833 -188 1726 -89Q1619 10 1387 10Q1158 10 1050 -90Q942 -189 942 -369ZM1596 -369Q1596 -457 1547 -500Q1498 -543 1387 -543Q1277 -543 1228 -500Q1179 -457 1179 -369Q1179 -280 1228 -237Q1277 -194 1387 -194Q1498 -194 1547 -236Q1596 -279 1596 -369ZM2514 -250Q2526 -234 2531 -225L2693 0H2421Q2377 -82 2282 -232H2135V0H1899Q1907 -194 1907 -363Q1907 -532 1899 -726H2135V-725H2340Q2542 -725 2622 -660Q2702 -595 2702 -484Q2702 -397 2660 -337Q2617 -277 2514 -250ZM2135 -533V-419H2270Q2355 -419 2398 -424Q2442 -430 2459 -442Q2476 -454 2476 -477Q2476 -499 2460 -511Q2444 -523 2400 -528Q2356 -533 2270 -533ZM3349 -527Q3230 -533 3173 -534V-192Q3231 -193 3349 -199V0H2768V-199Q2883 -193 2943 -192V-534Q2883 -533 2768 -527V-726H3349Z"/><rect class="bar" x="942" y="-957" width="891" height="150"/></svg><b>No bar</b><p>The ink fades as the can warms up. Put it back in the fridge.</p></div>
+ <div><svg class="w yes" viewBox="40 -957 3309 969" role="img" aria-label="KŌRI"><path d="M562 0Q515 -85 406 -260L289 -144V0H40Q48 -194 48 -363Q48 -532 40 -726H289V-433Q473 -615 551 -726H875L560 -414Q630 -316 718 -201Q805 -86 876 0ZM942 -369Q942 -547 1050 -647Q1157 -747 1387 -747Q1618 -747 1726 -647Q1833 -547 1833 -369Q1833 -188 1726 -89Q1619 10 1387 10Q1158 10 1050 -90Q942 -189 942 -369ZM1596 -369Q1596 -457 1547 -500Q1498 -543 1387 -543Q1277 -543 1228 -500Q1179 -457 1179 -369Q1179 -280 1228 -237Q1277 -194 1387 -194Q1498 -194 1547 -236Q1596 -279 1596 -369ZM2514 -250Q2526 -234 2531 -225L2693 0H2421Q2377 -82 2282 -232H2135V0H1899Q1907 -194 1907 -363Q1907 -532 1899 -726H2135V-725H2340Q2542 -725 2622 -660Q2702 -595 2702 -484Q2702 -397 2660 -337Q2617 -277 2514 -250ZM2135 -533V-419H2270Q2355 -419 2398 -424Q2442 -430 2459 -442Q2476 -454 2476 -477Q2476 -499 2460 -511Q2444 -523 2400 -528Q2356 -533 2270 -533ZM3349 -527Q3230 -533 3173 -534V-192Q3231 -193 3349 -199V0H2768V-199Q2883 -193 2943 -192V-534Q2883 -533 2768 -527V-726H3349Z"/><rect class="bar" x="942" y="-957" width="891" height="150"/></svg><b>Bar</b><p>The top of the label is the last part to appear. When you see it, the tea is at 4°.</p></div>
+</section>
+
+<section class="three" id="flavours"><article style="--f:#ffe500;--g:#004a30"><p class="ja" lang="ja">ゆず</p><h3>Yuzu</h3><p>Sharp citrus peel over cold green tea. The dry one.</p><img src="img/yuzu.webp" alt="Yuzu can" loading="lazy"></article><article style="--f:#ff9cc2;--g:#7d0a22"><p class="ja" lang="ja">うめ</p><h3>Ume</h3><p>Sour plum with a little salt. The one that wakes you up.</p><img src="img/ume.webp" alt="Ume can" loading="lazy"></article><article style="--f:#9fe3c8;--g:#361a73"><p class="ja" lang="ja">しそ</p><h3>Shiso</h3><p>Green, minty, slightly peppery. The one for food.</p><img src="img/shiso.webp" alt="Shiso can" loading="lazy"></article></section>
+
+<figure style="margin:0;width:100%;overflow:hidden"><img loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:92svh;object-fit:cover;object-position:center" src="img/campaign.jpg" alt="An open can of yuzu tea beside goggles and a towel at the pool."></figure><section class="machine">
+ <img src="img/vend.jpg" alt="Violet KŌRI vending machine. Three of the cans inside are still blank" loading="lazy">
+ <div><h2>Skip the white ones.</h2><p>They were loaded an hour ago and they are still warm. Every other can in the machine is ready.</p></div>
+</section>
+
+<section class="box" id="box">
+ <div><h2>Build a box of six.</h2><p style="margin-top:20px">Add cans in any mix. Press a can in the box to take it out.</p><div class="add"><button style="--f:#ffe500;--g:#004a30" data-k="yuzu">Add Yuzu</button><button style="--f:#ff9cc2;--g:#7d0a22" data-k="ume">Add Ume</button><button style="--f:#9fe3c8;--g:#361a73" data-k="shiso">Add Shiso</button></div></div>
+ <div><ul class="slots" aria-label="Your box"></ul><button class="buy" disabled>Add 6 more</button><output></output></div>
+</section>
+</main>
+<footer><svg class="w" viewBox="40 -957 3309 969" role="img" aria-label="KŌRI"><path d="M562 0Q515 -85 406 -260L289 -144V0H40Q48 -194 48 -363Q48 -532 40 -726H289V-433Q473 -615 551 -726H875L560 -414Q630 -316 718 -201Q805 -86 876 0ZM942 -369Q942 -547 1050 -647Q1157 -747 1387 -747Q1618 -747 1726 -647Q1833 -547 1833 -369Q1833 -188 1726 -89Q1619 10 1387 10Q1158 10 1050 -90Q942 -189 942 -369ZM1596 -369Q1596 -457 1547 -500Q1498 -543 1387 -543Q1277 -543 1228 -500Q1179 -457 1179 -369Q1179 -280 1228 -237Q1277 -194 1387 -194Q1498 -194 1547 -236Q1596 -279 1596 -369ZM2514 -250Q2526 -234 2531 -225L2693 0H2421Q2377 -82 2282 -232H2135V0H1899Q1907 -194 1907 -363Q1907 -532 1899 -726H2135V-725H2340Q2542 -725 2622 -660Q2702 -595 2702 -484Q2702 -397 2660 -337Q2617 -277 2514 -250ZM2135 -533V-419H2270Q2355 -419 2398 -424Q2442 -430 2459 -442Q2476 -454 2476 -477Q2476 -499 2460 -511Q2444 -523 2400 -528Q2356 -533 2270 -533ZM3349 -527Q3230 -533 3173 -534V-192Q3231 -193 3349 -199V0H2768V-199Q2883 -193 2943 -192V-534Q2883 -533 2768 -527V-726H3349Z"/><rect class="bar" x="942" y="-957" width="891" height="150"/></svg><div><p>Concept project. KŌRI is a fictional brand.</p><p>Design and code: <a href="https://www.behance.net/ivanmakhovik">Ivan Makhovik</a></p></div></footer>
+
+<script>
+const F={"yuzu": {"bg": "#ffe500", "ink": "#00613f", "text": "#004a30", "name": "Yuzu", "mark": "<svg class=\"m\" viewBox=\"-100 -156 200 256\"><rect x=\"-100\" y=\"-156\" width=\"200\" height=\"40\" fill=\"var(--ink)\" class=\"bar\"/><circle r=\"100\" fill=\"var(--ink)\"/><g fill=\"currentColor\"><path d=\"M0.0 -15.0L-18.3 -67.6A74 74 0 0 1 18.3 -67.6ZM9.6 -11.5L29.4 -63.5A74 74 0 0 1 57.4 -40.0ZM14.8 -2.6L63.4 -29.7A74 74 0 0 1 69.7 6.3ZM13.0 7.5L67.7 18.0A74 74 0 0 1 49.4 49.6ZM5.1 14.1L40.3 57.2A74 74 0 0 1 5.9 69.7ZM-5.1 14.1L-5.9 69.7A74 74 0 0 1 -40.3 57.2ZM-13.0 7.5L-49.4 49.6A74 74 0 0 1 -67.7 18.0ZM-14.8 -2.6L-69.7 6.3A74 74 0 0 1 -63.4 -29.7ZM-9.6 -11.5L-57.4 -40.0A74 74 0 0 1 -29.4 -63.5Z\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></g></svg>"}, "ume": {"bg": "#ff9cc2", "ink": "#b80f33", "text": "#7d0a22", "name": "Ume", "mark": "<svg class=\"m\" viewBox=\"-100 -156 200 256\"><rect x=\"-100\" y=\"-156\" width=\"200\" height=\"40\" fill=\"var(--ink)\" class=\"bar\"/><circle r=\"100\" fill=\"var(--ink)\"/><g fill=\"currentColor\"><circle cx=\"0.0\" cy=\"-40.0\" r=\"31\"/><circle cx=\"38.0\" cy=\"-12.4\" r=\"31\"/><circle cx=\"23.5\" cy=\"32.4\" r=\"31\"/><circle cx=\"-23.5\" cy=\"32.4\" r=\"31\"/><circle cx=\"-38.0\" cy=\"-12.4\" r=\"31\"/><circle r=\"22\"/><path d=\"M0 0L10.5 -32.3\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"11.1\" cy=\"-34.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L27.5 -20.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"29.1\" cy=\"-21.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L34.0 -0.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"36.0\" cy=\"-0.0\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L27.5 20.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"29.1\" cy=\"21.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L10.5 32.3\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"11.1\" cy=\"34.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L-10.5 32.3\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"-11.1\" cy=\"34.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L-27.5 20.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"-29.1\" cy=\"21.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L-34.0 0.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"-36.0\" cy=\"0.0\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L-27.5 -20.0\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"-29.1\" cy=\"-21.2\" r=\"6\" fill=\"var(--ink)\"/><path d=\"M0 0L-10.5 -32.3\" stroke=\"var(--ink)\" stroke-width=\"5\"/><circle cx=\"-11.1\" cy=\"-34.2\" r=\"6\" fill=\"var(--ink)\"/></g></svg>"}, "shiso": {"bg": "#9fe3c8", "ink": "#46248f", "text": "#361a73", "name": "Shiso", "mark": "<svg class=\"m\" viewBox=\"-100 -156 200 256\"><rect x=\"-100\" y=\"-156\" width=\"200\" height=\"40\" fill=\"var(--ink)\" class=\"bar\"/><circle r=\"100\" fill=\"var(--ink)\"/><g fill=\"currentColor\"><g transform=\"rotate(36) translate(0 4) scale(1.02)\"><path d=\"M0.0 -84.0L23.5 -74.3L13.5 -67.3L40.8 -59.7L30.8 -52.7L56.2 -45.0L46.2 -38.0L67.5 -30.3L57.5 -23.3L72.8 -15.7L62.8 -8.7L70.6 -1.0L60.6 6.0L60.4 13.7L50.4 20.7L42.3 28.3L32.3 35.3L17.2 43.0L7.2 50.0L0.0 56.0L-7.2 50.0L-17.2 43.0L-32.3 35.3L-42.3 28.3L-50.4 20.7L-60.4 13.7L-60.6 6.0L-70.6 -1.0L-62.8 -8.7L-72.8 -15.7L-57.5 -23.3L-67.5 -30.3L-46.2 -38.0L-56.2 -45.0L-30.8 -52.7L-40.8 -59.7L-13.5 -67.3L-23.5 -74.3Z\"/><path d=\"M0 50V84\" stroke=\"currentColor\" stroke-width=\"6\"/><path d=\"M0 -62V56M0 -22L24 -42M0 -22L-24 -42M0 4L38 -16M0 4L-38 -16M0 30L40 10M0 30L-40 10M0 52L26 32M0 52L-26 32\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></g></svg>"}},$=s=>document.querySelector(s),root=document.documentElement.style,cool=$('#cool'),head=$('header .w')
+function show(){
+ const c=cool.value/20,t=Math.round(24-cool.value),s=t>14?'Too warm. The can stays blank.':t>4?'Getting there. No bar yet.':'There’s the bar. Drink it.'
+ root.setProperty('--c',c);root.setProperty('--p',8+c*68+28*c**9+'%');$('#deg').textContent=t;if($('#say').textContent!==s)$('#say').textContent=s
+ head.style.setProperty('--bar',t>4?0:1);cool.setAttribute('aria-valuetext',t+' degrees')
+}
+let auto=0
+function run(){ // cools by itself once, until the visitor takes over
+ const t0=performance.now();auto=1
+ requestAnimationFrame(function f(t){if(!auto)return;const k=Math.min(1,Math.max(0,(t-t0-500)/2600));cool.value=20*(k<.5?2*k*k:1-2*(1-k)*(1-k));show();if(k<1)requestAnimationFrame(f)})
+}
+cool.oninput=()=>{auto=0;show()}
+;['pointerdown','keydown'].forEach(e=>cool.addEventListener(e,()=>auto=0))
+$('.pick').onchange=e=>{const f=F[e.target.value];root.setProperty('--bg',f.bg);root.setProperty('--ink',f.ink);root.setProperty('--text',f.text);$('#cold').src=`img/${e.target.value}.webp`}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){cool.value=20;show()}else{show();run()}
+
+const box=[],slots=$('.slots'),buy=$('.buy'),out=$('output')
+function draw(){
+ slots.innerHTML=Array.from({length:6},(_,i)=>{const f=F[box[i]];return f?`<li><button style="--f:${f.bg};--g:${f.ink}" data-i="${i}" aria-label="Remove ${f.name}">${f.mark}</button></li>`:'<li></li>'}).join('')
+ const n=6-box.length;buy.disabled=n>0;buy.textContent=n?`Add ${n} more`:'Order the box, €15'
+ document.querySelectorAll('.add button').forEach(b=>b.disabled=!n)
+}
+$('.add').onclick=e=>{const k=e.target.dataset.k;if(k&&box.length<6){box.push(k);out.textContent='';draw()}}
+slots.onclick=e=>{const b=e.target.closest('button');if(b){box.splice(b.dataset.i,1);out.textContent='';draw()}}
+buy.onclick=()=>out.textContent='This is where checkout would open. KŌRI is a concept, so nothing was ordered or charged.'
+draw()
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOID — The logo is a hole</title>
+<meta name="description" content="Concept project. A T-shirt brand with nothing printed on the shirt. The logo is a hole cut in the box, the bag and the tag.">
+<link rel="icon" href="img/icon.svg">
+
+<style>
+:root{--mint:#a6ead2;--ink:#3b0d33;--pad:clamp(20px,4vw,64px);--tee:#ea3a1c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 20px/1.45 "Funnel Display",system-ui,sans-serif;color:var(--ink);background:var(--mint);-webkit-font-smoothing:antialiased}
+img,svg{display:block}h1,h2{font-weight:700;line-height:1;letter-spacing:-.03em;text-wrap:balance}h2{font-size:clamp(42px,5.4vw,92px)}
+p{max-width:42ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-block;padding:15px 30px;border-radius:99px;background:var(--ink);color:var(--mint);font-weight:600;text-decoration:none}
+.bagb{position:fixed;z-index:5;right:var(--pad);top:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 20px;border-radius:99px;background:var(--ink);color:var(--mint);font-weight:600}
+.bagb b{min-width:30px;height:30px;padding:0 8px;border-radius:99px;background:var(--mint);color:var(--ink);line-height:30px;text-align:center}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--pad);padding-left:var(--pad);overflow:hidden}
+.hero>div{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(20px,3.4vw,48px) 0 clamp(24px,5vh,56px)}
+.hero svg{width:min(17vw,30vh)}h1{font-size:min(6.6vw,13vh)}.hero p{margin:2.4vh 0 3.4vh;font-size:clamp(18px,1.5vw,28px)}
+.hero img{width:min(60vw,120svh);height:auto;align-self:end;mask:linear-gradient(90deg,transparent,#000 8%),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.shop{background:var(--ink);color:var(--mint);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,72px);padding:clamp(56px,6vw,96px) var(--pad);align-items:center}
+.shop :focus-visible,footer :focus-visible{outline-color:var(--mint)}
+#look{position:relative;aspect-ratio:1;width:100%;max-width:calc(100svh - 60px);justify-self:center;border-radius:10px;overflow:hidden;background:var(--mint);cursor:none;touch-action:pan-y;--x:50%;--y:42%;--r:19%}
+#look img{background:#7fd0b3;position:absolute;inset:0;width:100%;height:100%;clip-path:circle(var(--r) at var(--x) var(--y));transition:clip-path .5s cubic-bezier(.3,0,.1,1)}
+#look.drag img{transition:none}#look.open{--r:75%;cursor:default}
+#look i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.shop fieldset{border:0;padding:0;margin-top:28px}.shop legend{padding:0;margin-bottom:12px}
+.price{font-size:clamp(24px,2vw,34px);margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row label{position:relative;cursor:pointer}.row input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sw span{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);border:2px solid var(--mint)}.sw input:checked+span{box-shadow:0 0 0 5px var(--ink),0 0 0 9px var(--mint)}
+.sz span{display:block;min-width:56px;padding:12px 14px;text-align:center;border-radius:99px;border:2px solid var(--mint);font-weight:600}.sz input:checked+span{background:var(--mint);color:var(--ink)}
+.row input:focus-visible+span{outline:3px solid #fff;outline-offset:10px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.shop .btn{background:var(--mint);color:var(--ink)}.shop .btn.o{background:none;color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint)}
+.txt{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--pad);align-items:end;padding:clamp(56px,8vw,130px) var(--pad) 0}
+.wide{width:100%;height:auto;margin-top:12px;mask:linear-gradient(transparent,#000 13%,#000 94%,transparent)}.two{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:var(--pad)}.two div{padding:48px var(--pad) 48px 0}.two p{margin-top:22px}.two img{width:100%;height:auto;mask:linear-gradient(transparent,#000 8%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
+.tag{background:#f7ab00;position:relative}.tag img{width:100%;height:auto;min-height:420px;max-height:100svh;object-fit:cover}
+footer{background:var(--ink);color:var(--mint);padding:clamp(48px,6vw,100px) var(--pad) 32px}footer svg{width:100%;height:auto}footer div{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;margin-top:44px}
+dialog{border:0;margin:0 0 0 auto;width:min(480px,100%);height:100dvh;max-height:none;padding:28px;background:var(--mint);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#3b0d3399}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px}dialog h2{font-size:44px}
+#list{list-style:none;padding:0;flex:1;overflow:auto}#list li{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:12px 0}
+.mini{width:72px;height:88px;border-radius:4px;background:#8fdcc1;position:relative}.mini::after{content:"";position:absolute;right:9px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--c)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;box-shadow:inset 0 0 0 2px var(--ink)}.qty b{min-width:26px;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:30px;font-weight:700;padding:18px 0}dialog .btn{width:100%;text-align:center}#note{min-height:1.5em;margin-top:12px}
+@media(max-aspect-ratio:11/10){.hero{min-height:0;grid-template-columns:minmax(0,1fr);padding:0}.hero>div{padding:20px var(--pad) 0}.hero svg{width:clamp(110px,22vw,200px)}h1{font-size:clamp(50px,12vw,130px)}.hero p{margin:16px 0 24px;font-size:clamp(19px,2.6vw,28px)}.hero img{width:112%;margin-left:-6%;mask:linear-gradient(transparent,#000 8%)}}
+@media(max-width:480px){#list li{grid-template-columns:72px minmax(0,1fr)}.qty{grid-column:2}}
+@media(max-width:900px){.bagb{position:absolute}.shop,.txt,.two{grid-template-columns:minmax(0,1fr)}.two div{padding:36px var(--pad) 64px}#look{max-width:560px}}
+@media(max-height:560px) and (min-aspect-ratio:11/10){.hero p{font-size:16px;margin:8px 0 12px}.btn{padding:9px 24px;font-size:17px}.hero>div{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#look img{transition:none}}
+</style>
+<meta name="description" content="A hole in the label lets the fabric finish the logo. One tag fits every colour. A concept by Ivan Makhovik."><style>:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style>@font-face{font-family:"Funnel Display";src:url("fonts/funnel-display-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;}@font-face{font-family:"Funnel Display";src:url("fonts/funnel-display-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}</style></head>
+<body>
+<button class="bagb" id="bagb" aria-haspopup="dialog">Bag <b id="cnt">0</b></button>
+<section class="hero"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 212" role="img" aria-label="VOID" fill="currentColor" fill-rule="evenodd"><path d="M0.00 0.00L33.00 0.00L56.00 62.00L79.00 0.00L112.00 0.00L74.00 100.00L38.00 100.00Z"/><path d="M0.00 112.00L30.00 112.00L30.00 212.00L0.00 212.00Z"/><path d="M42.00 112.00L174.00 112.00L177.92 112.15L181.82 112.62L185.67 113.38L189.45 114.45L193.13 115.81L196.70 117.45L200.12 119.37L203.39 121.55L206.47 123.98L209.36 126.64L212.02 129.53L214.45 132.61L216.63 135.88L218.55 139.30L220.19 142.87L221.55 146.55L222.62 150.33L223.38 154.18L223.85 158.08L224.00 162.00L223.85 165.92L223.38 169.82L222.62 173.67L221.55 177.45L220.19 181.13L218.55 184.70L216.63 188.12L214.45 191.39L212.02 194.47L209.36 197.36L206.47 200.02L203.39 202.45L200.12 204.63L196.70 206.55L193.13 208.19L189.45 209.55L185.67 210.62L181.82 211.38L177.92 211.85L174.00 212.00L42.00 212.00ZM72.00 140.00L174.00 140.00L175.57 140.07L177.13 140.27L178.67 140.61L180.18 141.08L181.65 141.67L183.08 142.40L184.45 143.24L185.76 144.20L186.99 145.27L188.14 146.44L189.21 147.71L190.18 149.07L191.05 150.51L191.82 152.01L192.48 153.58L193.02 155.20L193.45 156.86L193.75 158.56L193.94 160.27L194.00 162.00L193.94 163.73L193.75 165.44L193.45 167.14L193.02 168.80L192.48 170.42L191.82 171.99L191.05 173.49L190.18 174.93L189.21 176.29L188.14 177.56L186.99 178.73L185.76 179.80L184.45 180.76L183.08 181.60L181.65 182.33L180.18 182.92L178.67 183.39L177.13 183.73L175.57 183.93L174.00 184.00L72.00 184.00Z"/><circle cx="174" cy="50" r="50" fill="var(--tee)"/></svg><div><h1>The logo is a&nbsp;hole.</h1><p>Look through it and you see the shirt. That is the only colour we put on the box.</p><a class="btn" href="#shop">Shop the tee</a></div></div>
+<img src="img/hero.webp" alt="A mint paper bag, a stack of mint boxes and two folded T-shirts. The O in VOID is a round hole showing red fabric"></section>
+<main>
+<section class="shop" id="shop"><div id="look"><img id="pic" alt=""></div>
+<div><h2 id="name"></h2><p class="price">€45, heavy cotton, nothing printed on it</p>
+<fieldset><legend>Colour</legend><div class="row sw" id="sw"></div></fieldset><fieldset><legend>Size</legend><div class="row sz" id="sz"></div></fieldset>
+<div class="acts"><button class="btn" id="add">Add to bag</button><button class="btn o" id="lift" aria-pressed="false">Lift the sheet</button></div></div></section>
+<section class="over"><div class="txt"><h2>Five colours, one box.</h2><p>Every box is printed the same. The shirt inside finishes the logo.</p></div><img class="wide" src="img/row.webp" alt="Five identical mint boxes. Red, yellow, green, white and purple fabric shows through the hole" loading="lazy"></section>
+<figure style="margin:0;width:100%;overflow:hidden"><img loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:92svh;object-fit:cover;object-position:center" src="img/look.jpg" alt="Two plain tees in marigold and aubergine."></figure><section class="two"><img src="img/pile.webp" alt="Five folded T-shirts in a stack" loading="lazy"><div><h2>Nothing on the shirt.</h2><p>No print and no embroidery. There is a mint label in the neck and a small one at the hem, with a hole in it.</p></div></section>
+<section class="tag"><figure style="margin:0;width:100%;overflow:hidden"><img loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:92svh;object-fit:cover;object-position:center" src="img/campaign.jpg" alt="A punched mint tag reveals the yellow cotton beneath it."></figure></section>
+</main>
+<footer><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 100" role="img" aria-label="VOID" fill="currentColor" fill-rule="evenodd"><path d="M0.00 0.00L33.00 0.00L56.00 62.00L79.00 0.00L112.00 0.00L74.00 100.00L38.00 100.00Z"/><path d="M212.00 0.00L242.00 0.00L242.00 100.00L212.00 100.00Z"/><path d="M254.00 0.00L314.00 0.00L317.92 0.15L321.82 0.62L325.67 1.38L329.45 2.45L333.13 3.81L336.70 5.45L340.12 7.37L343.39 9.55L346.47 11.98L349.36 14.64L352.02 17.53L354.45 20.61L356.63 23.88L358.55 27.30L360.19 30.87L361.55 34.55L362.62 38.33L363.38 42.18L363.85 46.08L364.00 50.00L363.85 53.92L363.38 57.82L362.62 61.67L361.55 65.45L360.19 69.13L358.55 72.70L356.63 76.12L354.45 79.39L352.02 82.47L349.36 85.36L346.47 88.02L343.39 90.45L340.12 92.63L336.70 94.55L333.13 96.19L329.45 97.55L325.67 98.62L321.82 99.38L317.92 99.85L314.00 100.00L254.00 100.00ZM284.00 28.00L314.00 28.00L315.57 28.07L317.13 28.27L318.67 28.61L320.18 29.08L321.65 29.67L323.08 30.40L324.45 31.24L325.76 32.20L326.99 33.27L328.14 34.44L329.21 35.71L330.18 37.07L331.05 38.51L331.82 40.01L332.48 41.58L333.02 43.20L333.45 44.86L333.75 46.56L333.94 48.27L334.00 50.00L333.94 51.73L333.75 53.44L333.45 55.14L333.02 56.80L332.48 58.42L331.82 59.99L331.05 61.49L330.18 62.93L329.21 64.29L328.14 65.56L326.99 66.73L325.76 67.80L324.45 68.76L323.08 69.60L321.65 70.33L320.18 70.92L318.67 71.39L317.13 71.73L315.57 71.93L314.00 72.00L284.00 72.00Z"/><circle cx="150" cy="50" r="50" fill="var(--tee)"/></svg><div><p>Concept project. VOID is a fictional clothing brand.</p><p>Design and code: <a href="https://www.behance.net/ivanmakhovik">Ivan Makhovik</a></p></div></footer>
+<dialog id="bag" aria-labelledby="bt"><header><h2 id="bt">Bag</h2><button class="btn" id="close" style="width:auto">Close</button></header><ul id="list"></ul><div class="tot"><span>Total</span><span id="tot"></span></div><button class="btn" id="pay">Check out</button><p id="note" role="status"></p></dialog>
+<script>
+const $=s=>document.querySelector(s),TEES={tomato:'#ea3a1c',marigold:'#f7ab00',moss:'#5d6b1f',chalk:'#f3efe6',aubergine:'#6d2460'},SIZES=['XS','S','M','L','XL'],PRICE=45
+const cap=s=>s[0].toUpperCase()+s.slice(1),look=$('#look'),bag=new Map
+let tee='tomato',size='M'
+const radio=(n,v,l,st='')=>`<label><input type="radio" name="${n}" value="${v}" aria-label="${l}"><span${st}>${n==='size'?v:''}</span></label>`
+$('#sw').innerHTML=Object.entries(TEES).map(([k,c])=>radio('tee',k,cap(k),` style="--c:${c}"`)).join('');$('#sz').innerHTML=SIZES.map(s=>radio('size',s,s)).join('')
+function pick(t){tee=t;$('#pic').src=`img/tee-${t}.webp`;$('#pic').alt=`${cap(t)} T-shirt`;$('#name').textContent=cap(t)+' tee';document.documentElement.style.setProperty('--tee',TEES[t]);$(`[value=${t}]`).checked=true}
+$('#sw').onchange=e=>pick(e.target.value);$('#sz').onchange=e=>size=e.target.value
+$(`[value=${size}]`).checked=true;pick(tee)
+function move(e){if(look.classList.contains('open'))return;const b=look.getBoundingClientRect(),c=v=>Math.max(8,Math.min(92,v*100));look.classList.add('drag');look.style.setProperty('--x',c((e.clientX-b.left)/b.width)+'%');look.style.setProperty('--y',c((e.clientY-b.top)/b.height)+'%')}
+look.onpointermove=look.onpointerdown=move
+$('#lift').onclick=()=>{look.classList.remove('drag');const o=look.classList.toggle('open');$('#lift').setAttribute('aria-pressed',o);$('#lift').textContent=o?'Put the sheet back':'Lift the sheet'}
+function draw(){
+ let n=0;$('#list').innerHTML=[...bag].map(([k,q])=>{const[t,s]=k.split(' ');n+=q;return`<li><span class="mini" style="--c:${TEES[t]}"></span><span><b>${cap(t)} tee</b><br>Size ${s}, €${PRICE*q}</span><span class="qty"><button data-k="${k}" data-d="-1" aria-label="One less ${t} ${s}">−</button><b>${q}</b><button data-k="${k}" data-d="1" aria-label="One more ${t} ${s}">+</button></span></li>`}).join('')||'<li style="display:block">Nothing in it yet.</li>'
+ $('#cnt').textContent=n;$('#tot').textContent='€'+n*PRICE;$('#pay').disabled=!n;$('#pay').style.opacity=n?1:.4;$('#note').textContent=''}
+const change=(k,d)=>{const q=(bag.get(k)||0)+d;q>0?bag.set(k,q):bag.delete(k);draw()}
+$('#add').onclick=()=>{change(tee+' '+size,1);$('#bag').showModal()}
+$('#list').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,d}=b.dataset;change(k,+d);($(`[data-k="${k}"][data-d="${d}"]`)||$('#close')).focus()}
+$('#bagb').onclick=()=>$('#bag').showModal();$('#close').onclick=()=>$('#bag').close();$('#bag').onclick=e=>{if(e.target===$('#bag'))$('#bag').close()}
+$('#pay').onclick=()=>$('#note').textContent='This is a concept shop, so nothing is for sale.'
+draw()
+</script>
+</body>
+</html>

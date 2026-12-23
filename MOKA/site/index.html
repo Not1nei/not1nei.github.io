@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOKA — Coffee by the eighth</title>
+<meta name="description" content="Concept project. A coffee bar where every cup has eight sides, and the dark ones tell you how much coffee is in it.">
+<link rel="icon" href="img/icon.svg">
+
+<style>
+:root{--lilac:#c7b3ff;--ink:#33120a;--orange:#ff6b1a;--milk:#fff3e4;--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:500 20px/1.45 Gabarito,system-ui,sans-serif;color:var(--ink);background:var(--lilac);-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+h1,h2{font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(42px,5.6vw,96px)}
+p{max-width:40ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.w{width:100%;height:auto}
+.btn{display:inline-block;padding:15px 30px;background:var(--ink);color:var(--milk);font-weight:700;text-decoration:none;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+a.btn:focus-visible{outline:0;background:var(--orange);color:var(--ink)}
+.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--pad);padding-left:var(--pad);overflow:hidden}
+.hero div{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(22px,5vh,56px) 0}
+.hero .w{max-width:min(100%,95vh)}
+h1{font-size:min(6.2vw,12.5vh)}.hero p{margin:2.4vh 0 3.4vh;font-size:clamp(18px,1.5vw,28px)}
+.hero img{height:auto;width:min(58vw,116svh);align-self:center;mask:linear-gradient(90deg,transparent,#000 6%),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.pick{background:var(--orange);display:grid;grid-template-columns:1fr 1fr;gap:32px var(--pad);padding:clamp(56px,7vw,110px) var(--pad);align-items:center}
+.pick h2{min-height:2em;display:flex;align-items:flex-end;margin-bottom:26px}
+#cup{width:100%;max-width:640px;aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y}#cup:active{cursor:grabbing}
+dl{display:flex;gap:40px;margin:0 0 34px}dt{font-size:18px}dd{margin:0;font-size:clamp(30px,3vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.pick label{display:block;margin-bottom:14px}
+#n{-webkit-appearance:none;appearance:none;width:100%;max-width:560px;height:44px;background:linear-gradient(var(--ink),var(--ink)) 0/calc((var(--v) - 1)/7*100%) 12px no-repeat,linear-gradient(var(--milk),var(--milk)) 0/100% 12px no-repeat;background-position:0 50%;cursor:pointer}
+#n::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;background:var(--ink);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
+#n::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:0;background:var(--ink);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
+.menu{background:var(--milk);display:grid;grid-template-columns:1fr 1fr;gap:48px var(--pad);padding:clamp(56px,8vw,130px) var(--pad);align-items:center}
+.menu img{width:100%;height:auto;background:var(--lilac);clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
+ol{list-style:none;padding:0;margin-top:34px}li{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:9px 0;font-size:clamp(20px,1.7vw,28px);font-weight:700}li svg{width:36px}li span{font-weight:500;font-size:18px}
+.tins{padding-top:clamp(56px,8vw,130px);overflow:hidden}.tins div{padding:0 var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:20px var(--pad);align-items:end}
+.tins img{width:100%;height:auto;max-width:1500px;margin:-2vw auto 0;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.open{background:#e0beff;display:grid;grid-template-columns:1fr 1.5fr;align-items:center}.open div{padding:56px var(--pad)}.open p{margin-top:22px}.open img{width:100%;height:100%;min-height:340px;object-fit:cover;mask:linear-gradient(90deg,transparent,#000 12%)}
+footer{background:var(--ink);color:var(--milk);padding:clamp(48px,7vw,110px) var(--pad) 32px}footer div{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;margin-top:44px}footer p{max-width:60ch}
+@media(max-aspect-ratio:11/10){.hero{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);padding:0}.hero div{padding:24px var(--pad) 0;gap:clamp(32px,6vw,60px)}.hero .w{max-width:min(100%,72svh)}h1{font-size:clamp(46px,10.5vw,120px)}.hero p{margin:18px 0 26px;font-size:clamp(19px,2.6vw,28px)}.hero img{width:100%;height:auto;mask:linear-gradient(transparent,#000 9%)}}
+@media(max-width:900px){.open img{mask:linear-gradient(transparent,#000 12%)}.pick,.menu,.tins div,.open{grid-template-columns:minmax(0,1fr)}#cup{grid-row:1;max-width:420px}.pick{gap:8px}.tins img{width:120%;max-width:none;margin:0 -10%}}
+@media(max-height:560px) and (min-aspect-ratio:11/10){.hero{min-height:0}.hero p{font-size:16px;margin:8px 0 12px}.btn{padding:9px 24px;font-size:17px}.hero .w{max-width:62vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<meta name="description" content="Eight sides of a cup show the balance of coffee and milk. A concept by Ivan Makhovik."><style>:focus-visible{outline:3px solid currentColor;outline-offset:4px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style>@font-face{font-family:"Gabarito";src:url("fonts/gabarito-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;}@font-face{font-family:"Gabarito";src:url("fonts/gabarito-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}</style></head>
+<body>
+<section class="hero"><div><svg class="w" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 100" role="img" aria-label="MOKA" fill="currentColor" fill-rule="evenodd"><g transform="translate(0)"><path d="M0.0 100.0L0.0 29.0L29.0 0.0L101.0 0.0L130.0 29.0L130.0 100.0L102.0 100.0L102.0 38.0L92.0 28.0L79.0 28.0L79.0 100.0L51.0 100.0L51.0 28.0L38.0 28.0L28.0 38.0L28.0 100.0Z"/></g><g transform="translate(142)"><path d="M30.9 -0.0L69.1 -0.0L57.5 28.0L42.5 28.0Z"/><path d="M71.8 1.1L98.9 28.2L70.9 39.8L60.2 29.1Z"/><path d="M100.0 30.9L100.0 69.1L72.0 57.5L72.0 42.5Z"/><path d="M98.9 71.8L71.8 98.9L60.2 70.9L70.9 60.2Z"/><path d="M69.1 100.0L30.9 100.0L42.5 72.0L57.5 72.0Z"/><path d="M28.2 98.9L1.1 71.8L29.1 60.2L39.8 70.9Z"/><path d="M-0.0 69.1L-0.0 30.9L28.0 42.5L28.0 57.5Z"/><path d="M1.1 28.2L28.2 1.1L39.8 29.1L29.1 39.8Z"/></g><g transform="translate(254)"><path d="M0.0 0.0L28.0 0.0L28.0 36.0L38.0 36.0L64.0 0.0L100.0 0.0L63.0 50.0L100.0 100.0L64.0 100.0L38.0 64.0L28.0 64.0L28.0 100.0L0.0 100.0Z"/></g><g transform="translate(366)"><path d="M0.0 100.0L0.0 29.0L29.0 0.0L71.0 0.0L100.0 29.0L100.0 100.0L72.0 100.0L72.0 76.0L28.0 76.0L28.0 100.0ZM28.0 52.0L28.0 38.0L38.0 28.0L62.0 28.0L72.0 38.0L72.0 52.0Z"/></g></svg><div style="display:block;padding:0"><h1>Order coffee by the eighth.</h1><p>Every cup has eight sides. The dark ones are coffee, the light ones are milk.</p><a class="btn" href="#pick">Fill a cup</a></div></div>
+<img src="img/hero.webp" alt="A faceted aluminium moka pot with eight eight-sided cups around it, from one dark side to all eight"></section>
+<main>
+<section class="pick" id="pick"><div><h2 id="name" aria-live="polite"></h2><dl><div><dt>Coffee</dt><dd id="c"></dd></div><div><dt>Milk</dt><dd id="m"></dd></div><div><dt>Price</dt><dd>€3</dd></div></dl>
+<label for="n">Slide, or tap a side of the cup. Drag to turn it.</label><input id="n" type="range" min="1" max="8" value="3"></div><canvas id="cup" aria-hidden="true"></canvas></section>
+<section class="menu"><img src="img/top.webp" alt="Eight cups from above. The rims go from one dark side to eight" loading="lazy"><div><h2>One size, one price, eight drinks.</h2><ol id="list"></ol></div></section>
+<figure style="margin:0;width:100%;overflow:hidden"><img loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:92svh;object-fit:cover;object-position:center" src="img/campaign.jpg" alt="Two octagonal MOKA cups filled with black coffee on a sunlit lilac table."></figure><section class="tins"><div><h2>Beans count the same way.</h2><p>Two filled pieces on the tin is a light roast, five is medium, eight is the one we use in the pot.</p></div><img src="img/tins.webp" alt="Three eight-sided tins: cream, orange and dark brown" loading="lazy"></section>
+<section class="open"><div><h2>Eight to eight, every day.</h2><p>Look for the octagon.</p></div><img src="img/sign.webp" alt="An eight-sided street sign throwing a long shadow on a lilac wall" loading="lazy"></section>
+</main>
+<footer><svg class="w" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 100" role="img" aria-label="MOKA" fill="currentColor" fill-rule="evenodd"><g transform="translate(0)"><path d="M0.0 100.0L0.0 29.0L29.0 0.0L101.0 0.0L130.0 29.0L130.0 100.0L102.0 100.0L102.0 38.0L92.0 28.0L79.0 28.0L79.0 100.0L51.0 100.0L51.0 28.0L38.0 28.0L28.0 38.0L28.0 100.0Z"/></g><g transform="translate(142)"><path d="M30.9 -0.0L69.1 -0.0L57.5 28.0L42.5 28.0Z"/><path d="M71.8 1.1L98.9 28.2L70.9 39.8L60.2 29.1Z"/><path d="M100.0 30.9L100.0 69.1L72.0 57.5L72.0 42.5Z"/><path d="M98.9 71.8L71.8 98.9L60.2 70.9L70.9 60.2Z"/><path d="M69.1 100.0L30.9 100.0L42.5 72.0L57.5 72.0Z"/><path d="M28.2 98.9L1.1 71.8L29.1 60.2L39.8 70.9Z"/><path d="M-0.0 69.1L-0.0 30.9L28.0 42.5L28.0 57.5Z"/><path d="M1.1 28.2L28.2 1.1L39.8 29.1L29.1 39.8Z"/></g><g transform="translate(254)"><path d="M0.0 0.0L28.0 0.0L28.0 36.0L38.0 36.0L64.0 0.0L100.0 0.0L63.0 50.0L100.0 100.0L64.0 100.0L38.0 64.0L28.0 64.0L28.0 100.0L0.0 100.0Z"/></g><g transform="translate(366)"><path d="M0.0 100.0L0.0 29.0L29.0 0.0L71.0 0.0L100.0 29.0L100.0 100.0L72.0 100.0L72.0 76.0L28.0 76.0L28.0 100.0ZM28.0 52.0L28.0 38.0L38.0 28.0L62.0 28.0L72.0 38.0L72.0 52.0Z"/></g></svg><div><p>Concept project. MOKA is a fictional coffee bar.</p><p>Design and code: <a href="https://www.behance.net/ivanmakhovik">Ivan Makhovik</a></p></div></footer>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const DRINKS=['Stained milk','Latte','Flat white','Cortado','Short cortado','Long macchiato','Macchiato','Straight moka'],ML=20 // one eighth of a 160 ml cup
+const GLYPH=[[130, "M0.0 100.0L0.0 29.0L29.0 0.0L101.0 0.0L130.0 29.0L130.0 100.0L102.0 100.0L102.0 38.0L92.0 28.0L79.0 28.0L79.0 100.0L51.0 100.0L51.0 28.0L38.0 28.0L28.0 38.0L28.0 100.0Z"], [100, "M30.9 -0.0L69.1 -0.0L57.5 28.0L42.5 28.0ZM71.8 1.1L98.9 28.2L70.9 39.8L60.2 29.1ZM100.0 30.9L100.0 69.1L72.0 57.5L72.0 42.5ZM98.9 71.8L71.8 98.9L60.2 70.9L70.9 60.2ZM69.1 100.0L30.9 100.0L42.5 72.0L57.5 72.0ZM28.2 98.9L1.1 71.8L29.1 60.2L39.8 70.9ZM-0.0 69.1L-0.0 30.9L28.0 42.5L28.0 57.5ZM1.1 28.2L28.2 1.1L39.8 29.1L29.1 39.8Z"], [100, "M0.0 0.0L28.0 0.0L28.0 36.0L38.0 36.0L64.0 0.0L100.0 0.0L63.0 50.0L100.0 100.0L64.0 100.0L38.0 64.0L28.0 64.0L28.0 100.0L0.0 100.0Z"], [100, "M0.0 100.0L0.0 29.0L29.0 0.0L71.0 0.0L100.0 29.0L100.0 100.0L72.0 100.0L72.0 76.0L28.0 76.0L28.0 100.0ZM28.0 52.0L28.0 38.0L38.0 28.0L62.0 28.0L72.0 38.0L72.0 52.0Z"]],RING=["M30.9 -0.0L69.1 -0.0L57.5 28.0L42.5 28.0Z", "M71.8 1.1L98.9 28.2L70.9 39.8L60.2 29.1Z", "M100.0 30.9L100.0 69.1L72.0 57.5L72.0 42.5Z", "M98.9 71.8L71.8 98.9L60.2 70.9L70.9 60.2Z", "M69.1 100.0L30.9 100.0L42.5 72.0L57.5 72.0Z", "M28.2 98.9L1.1 71.8L29.1 60.2L39.8 70.9Z", "M-0.0 69.1L-0.0 30.9L28.0 42.5L28.0 57.5Z", "M1.1 28.2L28.2 1.1L39.8 29.1L29.1 39.8Z"]
+const icon=n=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+RING.map((d,i)=>`<path d="${d}" fill="${i<n?'#33120a':'#e3cdb8'}"/>`).join('')+'</svg>'
+$('#list').innerHTML=DRINKS.map((d,i)=>`<li>${icon(i+1)}${d}<span>${i+1} of 8</span></li>`).join('')
+const C=$('#cup'),g=C.getContext('2d'),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),DARK=hex('#4a1f12'),MILK=hex('#fff3e4')
+const EL=.72,SE=Math.sin(EL),CE=Math.cos(EL),RB=2.75,RT=3.9,RI=3.25,H=9.2,LV=7.6
+let n=3,rot=0,goal=0,S=1,cx=0,cy=0,quads=[]
+const P=(r,a,z)=>[cx+Math.cos(a)*r*S,cy+(Math.sin(a)*r*SE-z*CE)*S] // straight-on camera, no perspective
+const ang=i=>Math.PI/2+rot-(i-.5)*Math.PI/4
+const area=q=>q.reduce((s,p,i)=>{const o=q[(i+1)%q.length];return s+p[0]*o[1]-o[0]*p[1]},0)
+const shade=(c,k)=>`rgb(${c.map(v=>Math.round(Math.min(255,v*k)))})`
+function poly(q,f){g.beginPath();q.forEach(p=>g.lineTo(...p));g.closePath();g.fillStyle=g.strokeStyle=f;g.lineWidth=1;g.fill();g.stroke()}
+function draw(){
+ const w=C.width;if(!w)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,w);S=w/12.4;cx=w/2;cy=w*.5+(H*CE+(RT-RB)*SE)*S*.5
+ poly(Array.from({length:8},(_,i)=>{const p=P(RB*1.02,ang(i),0);return[p[0]+S*.5,p[1]+S*.18]}),'#d9500a')
+ const side=i=>i<n?DARK:MILK,mid=i=>ang(i)-Math.PI/8,lit=a=>.86+.16*Math.cos(a-2.5)
+ for(let i=0;i<8;i++){const a=ang(i),b=ang(i+1),q=[P(RI,a,H),P(RI,b,H),P(RI-.3,b,LV-1),P(RI-.3,a,LV-1)];if(area(q)<0)poly(q,shade(side(i),lit(mid(i)+Math.PI)*.86))}
+ const t=(n/8)**.8,A=hex('#f6d9b6'),B=hex('#2a0e06');poly(Array.from({length:8},(_,i)=>P(RI-.12,ang(i),LV)),shade(A.map((v,i)=>v+(B[i]-v)*t),1))
+ quads=[]
+ for(let i=0;i<8;i++){const a=ang(i),b=ang(i+1),q=[P(RT,b,H),P(RT,a,H),P(RB,a,0),P(RB,b,0)],top=[P(RI,a,H),P(RT,a,H),P(RT,b,H),P(RI,b,H)]
+  if(area(q)<0){poly(q,shade(side(i),lit(mid(i))));quads.push([i,q])
+   if(i<4){const m=[0,1].map(k=>(q[0][k]+q[1][k]+q[2][k]+q[3][k])/4+(q[0][k]+q[1][k]-q[2][k]-q[3][k])*.05),u=[0,1].map(k=>(q[0][k]+q[3][k]-q[1][k]-q[2][k])/2),v=[0,1].map(k=>(q[2][k]+q[3][k]-q[0][k]-q[1][k])/2),W=GLYPH[i][0],f=.62/Math.max(W,100),e=f*2.55/H
+    g.save();g.transform(u[0]*f,u[1]*f,v[0]*e,v[1]*e,m[0],m[1]);g.translate(-W/2,-50);g.fillStyle=shade(hex('#ff6b1a'),1);g.fill(new Path2D(GLYPH[i][1]),'evenodd');g.restore()}}
+  poly(top,shade(side(i),i<n?1.35:1));quads.push([i,top])}
+}
+let raf=0
+function step(){raf=0;const d=goal-rot;rot=Math.abs(d)<.002||calm?goal:rot+d*.14;draw();if(rot!==goal)raf=requestAnimationFrame(step)}
+const kick=()=>raf||=requestAnimationFrame(step)
+function set(v,turn=true){n=v;$('#n').value=v;$('#n').style.setProperty('--v',v);$('#n').setAttribute('aria-valuetext',`${v} of 8, ${DRINKS[v-1]}`);$('#name').textContent=DRINKS[v-1];$('#c').textContent=v*ML+' ml';$('#m').textContent=(8-v)*ML+' ml'
+ if(turn){let to=(v<8?v-1.45:1.5)*Math.PI/4;to+=Math.round((rot-to)/(2*Math.PI))*2*Math.PI;goal=to}kick()}
+$('#n').oninput=e=>set(+e.target.value)
+const inside=(q,x,y)=>q.every((p,i)=>{const o=q[(i+1)%4];return(o[0]-p[0])*(y-p[1])-(o[1]-p[1])*(x-p[0])>=0})||q.every((p,i)=>{const o=q[(i+1)%4];return(o[0]-p[0])*(y-p[1])-(o[1]-p[1])*(x-p[0])<=0})
+let down=null
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);down={x:e.clientX,r:rot,moved:false};goal=rot}
+C.onpointermove=e=>{if(!down)return;const d=e.clientX-down.x;if(Math.abs(d)>6)down.moved=true;if(down.moved){goal=rot=down.r-d/C.clientWidth*4;kick()}}
+C.onpointerup=e=>{if(down&&!down.moved){const b=C.getBoundingClientRect(),k=C.width/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k,h=quads.findLast(q=>inside(q[1],x,y));if(h)set(h[0]+1,false)}down=null}
+C.onpointercancel=()=>down=null
+new ResizeObserver(()=>{C.width=C.height=Math.round(C.clientWidth*Math.min(2,devicePixelRatio||1));draw()}).observe(C)
+set(3);rot=goal
+</script>
+</body>
+</html>
