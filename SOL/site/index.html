@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SÓL, a bathhouse with no clock</title><meta name="description" content="Concept for a small private bathhouse where a round opening in the roof tells the time. Interior, 3D, identity and website by Ivan Makhovik.">
+<link rel="icon" href="img/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#1d2a27;--moss:#34453f;--salt:#e9a98a;--rust:#c9674a;--lime:#d3d9d3;--pad:clamp(20px,4.6vw,72px)}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;background:var(--stone)}
+body{font:400 clamp(17px,1.25vw,20px)/1.55 "Schibsted Grotesk",sans-serif;color:var(--lime);-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,88px)}h2{font-size:clamp(32px,4vw,64px)}h3{font-size:clamp(21px,1.7vw,27px);line-height:1.2;letter-spacing:-.015em}
+p{max-width:34em;text-wrap:pretty}a{color:inherit;text-underline-offset:.25em}:focus-visible{outline:3px solid var(--salt);outline-offset:4px;border-radius:2px}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;touch-action:pan-y}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1716e0,#0f171699 14%,transparent 38%,transparent 52%,#0f1716d9);pointer-events:none}
+.top{position:absolute;z-index:2;inset:clamp(20px,3vw,40px) var(--pad) auto;display:flex;justify-content:space-between;align-items:flex-end}
+.top .w{width:clamp(108px,11vw,170px);color:var(--salt);overflow:visible}.top a{text-decoration:none;font-weight:500;padding:10px 0}.top a:hover{text-decoration:underline}
+.say{position:absolute;z-index:2;inset:auto var(--pad) clamp(24px,3.4vw,48px);display:grid;grid-template-columns:1fr minmax(260px,420px);gap:24px 60px;align-items:end}
+.dial label{display:flex;justify-content:space-between;gap:16px;font-weight:500}.dial output{font-variant-numeric:tabular-nums;color:var(--salt)}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:0}input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#ffffff80}input[type=range]::-moz-range-track{height:2px;background:#ffffff80}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--salt);border:0}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--salt);border:0}
+.where{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,110px);align-items:center;padding:clamp(80px,11vw,180px) var(--pad)}
+.sec{width:100%;color:#7d8f84}.where h2{margin-bottom:.5em}.where dl{margin-top:36px;display:grid;gap:18px}.where dl div{display:grid;grid-template-columns:18px 6em 1fr;gap:14px;align-items:baseline}.where dt{font-weight:600;color:#fff}.where dd{margin:0}.where i{width:16px;height:16px;border-radius:50%;align-self:center}
+.rooms{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(56px,7vw,120px) clamp(14px,1.6vw,26px);padding:0 var(--pad)}
+.rooms figure{grid-column:span 12}.rooms figure:nth-child(1){margin:0 calc(var(--pad)*-1)}.rooms figure:nth-child(2){grid-column:1/6}.rooms figure:nth-child(3){grid-column:7/13;margin-top:clamp(0px,9vw,150px)}.rooms figure:nth-child(4){grid-column:1/10}
+.rooms img{width:100%;height:auto}figcaption{padding-top:18px;max-width:30em}.rooms figure:nth-child(1) figcaption{padding-left:var(--pad);padding-right:var(--pad);box-sizing:content-box}figcaption h3{color:#fff;margin-bottom:4px}
+.stuff{background:var(--salt);color:var(--stone);margin-top:clamp(90px,12vw,190px);padding:clamp(70px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px clamp(32px,6vw,110px)}
+.stuff ul{list-style:none;padding:0}.stuff li{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:4px 24px;padding:20px 0;border-top:1px solid #1d2a2740}.stuff li b{font-weight:600}
+footer{padding:clamp(70px,9vw,140px) var(--pad) 40px}footer .w{width:min(100%,760px);color:var(--salt);overflow:visible;margin-bottom:clamp(50px,7vw,100px)}footer div{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:900px){.say{grid-template-columns:1fr}.where,.stuff{grid-template-columns:1fr}.rooms figure:nth-child(n+2){grid-column:1/13;margin-top:0}.stuff li{grid-template-columns:1fr}}
+@media(max-height:480px){.hero{min-height:420px}h1{font-size:34px}.say{grid-template-columns:1fr 280px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><canvas id="day" role="img" aria-label="The bathhouse interior: a round stone bath under a round roof opening, a glowing salt wall behind it"></canvas>
+<div class="top"><svg class="w" viewBox="0 -46 230 146" role="img" aria-label="SÓL" fill="none" stroke="currentColor" stroke-width="17"><path fill="currentColor" stroke="none" d="M58 0H29.25A29.25 29.25 0 0 0 29.25 58.5H37.25A12.25 12.25 0 0 1 37.25 83H4V100H37.25A29.25 29.25 0 0 0 37.25 41.5H29.25A12.25 12.25 0 0 1 29.25 17H58Z"/><circle cx="124" cy="50" r="41.5"/><path class="ray" d="M124 -15V-43" transform="rotate(30 124 50)"/><path d="M190.5 0V91.5H230"/></svg><a href="#where">How it works</a></div>
+<div class="say"><h1>A bathhouse with no clock.</h1><div class="dial"><label for="t"><span>Move the sun</span><output id="o" for="t"></output></label><input id="t" type="range" min="0" max="1" step=".001" value=".79"></div></div></header>
+<main>
+<section class="where" id="where"><svg class="sec" viewBox="20 20 600 530" role="img" aria-label="Section through the room: morning sun reaches the right wall, noon sun the bath, evening sun the left wall"><path fill="#e39d7c" opacity=".8" d="M331 80L293 30L417 30L417 80L560 267L560 379Z"/><path fill="#fff3e6" opacity=".8" d="M293 80L293 30L417 30L417 80L417 500L293 500Z"/><path fill="#c9674a" opacity=".8" d="M293 80L293 30L417 30L379 80L80 470L80 358Z"/><g fill="currentColor" stroke="currentColor"><rect x="30" y="30" width="263" height="50"/><rect x="417" y="30" width="193" height="50"/><rect x="30" y="80" width="50" height="460"/><rect x="80" y="500" width="480" height="40"/><rect x="560" y="426" width="50" height="114"/><rect x="596" y="250" width="14" height="176"/><rect x="560" y="80" width="50" height="170"/><rect x="536" y="414" width="60" height="12"/><rect x="80" y="454" width="52" height="10"/><rect x="80" y="464" width="40" height="36"/><rect x="240" y="449" width="14" height="51"/><rect x="456" y="449" width="14" height="51"/></g></svg><div><h2>The roof has one round opening.</h2><p>Sun comes through it and lands as a bright disc. Over a day the disc crosses the room, and that is how you know what time it is.</p>
+<dl><div><i style="background:#e39d7c"></i><dt>Morning</dt><dd>It is on the plaster, next to the basin.</dd></div><div><i style="background:#fff3e6"></i><dt>Noon</dt><dd>It drops straight into the bath.</dd></div><div><i style="background:#c9674a"></i><dt>Evening</dt><dd>It climbs the stone above the bench.</dd></div></dl></div></section>
+<section class="rooms">
+<figure><img src="img/tub.webp" width="2000" height="1250" loading="lazy" alt="Round soapstone bath with the salt wall reflected in the water"><figcaption><h3>The bath</h3><p>2.3 metres across, set exactly under the opening.</p></figcaption></figure>
+<figure><img src="img/basin.webp" width="1200" height="1500" loading="lazy" alt="Lit niche with a stone shelf, basin and round mirror"><figcaption><h3>The basin</h3><p>One stone shelf that runs into a niche in the wall.</p></figcaption></figure>
+<figure><img src="img/wall.webp" width="1200" height="1500" loading="lazy" alt="Backlit salt blocks beside a brass shower"><figcaption><h3>The salt wall</h3><p>Rough blocks, lit from behind. After dark it is the main light.</p></figcaption></figure>
+<figure><img src="img/seat.webp" width="1600" height="1000" loading="lazy" alt="Soapstone bench with folded towels and a bowl of salt"><figcaption><h3>The bench</h3><p>Five metres long, with room for a towel, a bowl of salt and nothing else.</p></figcaption></figure>
+</section>
+<section class="stuff"><h2>Four materials, and water.</h2><ul><li><b>Soapstone</b><span>Floor, bench and bath. It holds heat and stays soft to touch.</span></li><li><b>Salt</b><span>Blocks of 40 by 20 centimetres, split so every face is different.</span></li><li><b>Lime plaster</b><span>Walls and ceiling. The disc of sun needs a quiet surface.</span></li><li><b>Brass</b><span>Taps and the shower. It darkens where hands go.</span></li></ul></section>
+</main>
+<footer><svg class="w" viewBox="0 -46 230 146" role="img" aria-label="SÓL" fill="none" stroke="currentColor" stroke-width="17"><path fill="currentColor" stroke="none" d="M58 0H29.25A29.25 29.25 0 0 0 29.25 58.5H37.25A12.25 12.25 0 0 1 37.25 83H4V100H37.25A29.25 29.25 0 0 0 37.25 41.5H29.25A12.25 12.25 0 0 1 29.25 17H58Z"/><circle cx="124" cy="50" r="41.5"/><path class="ray" d="M124 -15V-43" transform="rotate(30 124 50)"/><path d="M190.5 0V91.5H230"/></svg><div><p>SÓL means sun in Icelandic. It is a concept project, the bathhouse does not exist.</p><p>Interior, 3D, identity and site by <a href="https://not1nei.github.io/">Ivan Makhovik</a></p></div></footer>
+<script>
+const N=73,C=document.getElementById('day'),X=C.getContext('2d'),R=document.getElementById('t'),O=document.getElementById('o'),rays=document.querySelectorAll('.top .ray'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+let T=.79,F=[],touched=false
+const cover=(i,a)=>{const k=Math.max(C.width/i.width,C.height/i.height),w=i.width*k,h=i.height*k;X.globalAlpha=a;X.drawImage(i,(C.width-w)*(C.width<C.height?.9-.8*T:.5),(C.height-h)*.5,w,h)}
+const near=i=>{for(let d=0;d<N;d++){if(F[i-d])return F[i-d];if(F[i+d])return F[i+d]}}
+function draw(){const p=T*(N-1),i=Math.min(N-2,Math.floor(p)),a=near(i);if(!a)return;cover(a,1);if(F[i]&&F[i+1])cover(F[i+1],p-i)}
+function setT(t){T=Math.max(0,Math.min(1,t));R.value=T;const m=Math.round((7+T*11)*12)*5,s=(m/60|0)+':'+String(m%60).padStart(2,'0');O.value=s;R.setAttribute('aria-valuetext',s);rays.forEach(r=>r.setAttribute('transform',`rotate(${-52+104*T} 124 50)`));draw()}
+function fit(){const d=Math.min(devicePixelRatio||1,2);C.width=C.clientWidth*d;C.height=C.clientHeight*d;draw()}
+function load(i){return new Promise(r=>{const m=new Image;m.onload=()=>{F[i]=m;draw();r()};m.onerror=r;m.src=`img/h${String(i).padStart(2,'0')}.webp`})}
+R.addEventListener('input',()=>{touched=true;setT(+R.value)})
+addEventListener('resize',fit);fit();setT(T)
+load(57).then(async()=>{for(const s of[8,1])await Promise.all([...Array(N).keys()].filter(i=>i%s==0&&!F[i]).map(load))}).then(()=>{ // a slow drift until someone takes the sun
+  if(calm)return;let last=0,dir=1;requestAnimationFrame(function go(n){if(touched)return;if(scrollY<innerHeight&&last){const v=T+dir*Math.min(50,n-last)/26000;if(v>=1||v<=0)dir=-dir;setT(v)}last=n;requestAnimationFrame(go)})})
+</script></body></html>

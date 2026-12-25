@@ -2,3 +2,5 @@
 .concept{font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:.11em;color:#484842;padding:13px 0}
 
 .film{margin:0;padding:5vw 4%;background:#0d0b0c;color:#d9d2c7;text-align:center}.film video{display:block;height:min(85vh,900px);width:auto;max-width:100%;margin:0 auto 18px}
+@media(min-width:741px){section>article:first-child{grid-column:1/-1}section>article:first-child .pic img{aspect-ratio:2;object-position:50% 12%}section>article:first-child p{min-height:0}}
+article p{max-width:none;padding-right:max(0px,100% - 49ch)}
